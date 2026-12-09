@@ -23,7 +23,7 @@ Prose: what each library is, what the vocabulary file contains, and that none of
 Prose: how to read a token listing; the leading-space convention (a space travels with the word after it); the byte-level alphabet. Code: `show(text)` that prints each tokenizer's pieces and ids on aligned rows for the sentence "Tokenization isn't magic." and for a sentence with a rare name. Concept Check: why "isn't" splits at the apostrophe in one tokenizer and not another.
 
 ### Part 3: What gets expensive
-Prose: the four workloads where counts diverge, and why (digits split one or three at a time, indentation in code, accents and non-Latin scripts). Code: count tokens per tokenizer for four fixed samples; a grouped bar chart (matplotlib, saved to `images/`). Concept Check: estimate the cost ratio of a Spanish prompt to its English translation from the chart.
+Prose: the four workloads where counts diverge, and why (digits cut in groups of up to three in cl100k_base and by learned merges in GPT-2, a space before a number, indentation in code, accents and non-Latin scripts). Code: count tokens per tokenizer for four fixed samples; a grouped bar chart (matplotlib, saved to `images/`). Concept Check: estimate the cost ratio of a Spanish prompt to its English translation from the chart.
 
 ### Part 4: Measuring before trusting a price
 Prose: a per-token price is meaningless without the tokenizer; a short checklist for a workload: sample real inputs, count with the target model's tokenizer, check the tails. Code: a `count_budget(samples, tokenizer)` that returns mean, p95 and max tokens, run on the four samples. Concept Check: which statistic matters for a context-limit decision, mean or max, and why.
