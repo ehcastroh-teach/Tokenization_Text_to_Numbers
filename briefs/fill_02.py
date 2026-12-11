@@ -2,8 +2,9 @@
 """Fill the scaffolded 02_three_real_tokenizers.ipynb with prose and code.
 
 Run from the repo root with the system python: python3 -I briefs/fill_02.py
-Numbers quoted in prose are filled in by briefs/patch_02_numbers.py after the
-notebook has been executed, so nothing here claims a measured value.
+The notebook itself is the source of truth now: numbers quoted in its prose
+were measured by executing it, so a change to a claim is made in the notebook
+and mirrored here.
 """
 import json
 from pathlib import Path
@@ -192,7 +193,7 @@ md(p2 + 3, """PART 2 - Tradeoff analysis
 | Space handling | attached to the following word, shown as a leading space | attached to the following word, shown as `Ġ` | attached to the following word, shown as `▁` |
 | Vocabulary size | about 100k | about 50k | 300 here; tens of thousands in real models |
 | Can produce an unknown token | never (bytes cover everything) | never | yes, for a character outside the training text (unless byte fallback is on) |
-| Digits | up to 3 at a time | one at a time | whatever the corpus taught |
+| Digits | a run of digits is cut left to right in groups of up to 3 (`2024` is `202` and `4`), and a space before a number is its own token | no digit rule: the learned merges decide, usually 1 to 3 digits but sometimes a whole year (`2000` is one token, `2024` is `20` and `24`), and a space before a number joins it (`Ġ2021` is one token) | whatever the corpus taught |
 """)
 md(p2 + 4, """PART 2 - Decision + Rationale
 
@@ -263,7 +264,7 @@ md(p3 + 3, """PART 3 - Tradeoff analysis
 |---|---|---|
 | English prose | rarely; common words are single tokens | none |
 | Python code | indentation is runs of spaces, and each run is its own token unless the vocabulary learned it; symbols rarely merge | older vocabularies trained mostly on prose |
-| Tables of numbers | digits are cut one or three at a time, never as the number you see | one-digit tokenizers (GPT-2 style) |
+| Tables of numbers | in cl100k_base a number longer than three digits is always cut into pieces, a space before a number is a token of its own, and every comma, point and hyphen is a token too; GPT-2 has no digit rule and keeps that space with the number | cl100k_base on this sample (58 tokens against 46 for GPT-2 and 32 for our SentencePiece model, which saw digits in its corpus) |
 | Spanish | accented letters and word endings that were rare in an English-heavy corpus split into pieces | any vocabulary trained mostly on English |
 """)
 md(p3 + 4, """PART 3 - Decision + Rationale
